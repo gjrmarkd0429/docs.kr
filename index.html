@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>노트랩 - 아이패드 필기 템플릿 가게</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1f44;--navy2:#102a5c;--royal:#2457e6;--gold:#f0b429;--bg:#f4f6fb;--tx:#16213a}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.6 'Noto Sans KR',system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+h1,h2,h3{font-family:'Noto Serif KR',serif;line-height:1.3}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:8px 14px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:20px;padding:12px 4%;flex-wrap:wrap}
+.logo{font:800 1.3rem 'Noto Serif KR',serif;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+nav{display:flex;gap:18px;flex:1}nav a,#acct a{color:#cfd9f5;text-decoration:none}
+#acct{display:flex;gap:8px;align-items:center}
+.btn{background:var(--royal);color:#fff}.gold{background:var(--gold);color:#1a1a1a;font-weight:700}.ghost{background:transparent;color:#fff;border:1px solid #5d78c9}
+.dl{display:block;text-align:center;text-decoration:none;border-radius:8px;padding:12px;margin-top:12px;font-weight:700}
+.chip{background:var(--gold);color:#1a1a1a;border-radius:99px;padding:1px 10px;font-size:.8rem;font-weight:700}
+.hero{position:relative;height:min(62vh,480px);background:var(--navy);overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s}.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 8%;color:#fff;background:linear-gradient(90deg,rgba(10,31,68,.88),transparent 70%)}
+.cap h1{font-size:clamp(1.7rem,4.4vw,3rem);max-width:12em}.cap p{margin-top:10px;max-width:24em;color:#dbe4ff}.cap button{align-self:flex-start;margin-top:18px}
+#dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+#dots i{width:11px;height:11px;border-radius:50%;background:#fff6;cursor:pointer}#dots i.on{background:var(--gold)}
+section{padding:52px 4%;max-width:1200px;margin:auto}
+.t{font-size:1.7rem;color:var(--navy);margin-bottom:6px}.sub{color:#556;margin-bottom:22px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.tier{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:20px}
+.tier b{color:var(--gold);font:800 2rem 'Noto Serif KR',serif}.tier small{color:#aab9e6}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.tabs button{background:#dfe6fa;color:var(--navy)}.tabs .on{background:var(--royal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px #0a1f4422}
+.card img{width:100%;display:block}
+.info{padding:14px 16px 18px}.info small{color:#667}.info h3{font-size:1.1rem;margin:2px 0 4px}.pr{color:var(--royal);font-weight:800;font-size:1.1rem;margin:6px 0 10px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:50;padding:14px}.modal.on{display:flex}
+.box{background:#fff;border-radius:16px;padding:26px;width:min(540px,100%);max-height:90vh;overflow:auto;position:relative}
+.box h2{margin-bottom:8px;color:var(--navy)}
+.box input:not([type=radio]){width:100%;padding:10px;margin:6px 0;border:1px solid #c4cdea;border-radius:8px;font:inherit}
+.box label{display:block;margin:6px 0}
+.x{position:absolute;right:10px;top:8px;background:none;font-size:1.2rem}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #e6eaf7}
+.full{width:100%;margin-top:12px;padding:12px}.sm{font-size:.85rem;color:#667;margin-top:8px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:99px;transition:.3s;z-index:99}#toast.on{transform:translate(-50%,0)}
+footer{background:var(--navy);color:#9fb0e0;text-align:center;padding:26px 4%;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.slide,#toast{transition:none}}
+</style></head><body>
+<header>
+<a class="logo" href="#top">노트<span>랩</span></a>
+<nav><a href="#shop">템플릿</a><a href="#benefit">회원 혜택</a><a href="#lib">내 보관함</a></nav>
+<div id="acct"></div>
+</header>
+
+<div class="hero" id="top">
+<div class="slide"><img src="img/hero1.svg" alt="태블릿 속 주간 플래너"><div class="cap"><h1>아이패드 속 나만의 주간 플래너</h1><p>PDF 한 장이면 필기 앱에서 바로 써요.</p><button class="gold" onclick="location.hash='shop'">템플릿 보러 가기</button></div></div>
+<div class="slide"><img src="img/hero2.svg" alt="코드 창이 있는 코딩 노트"><div class="cap"><h1>코딩 공부가 정리되는 노트</h1><p>개념, 코드, 메모를 한 페이지에 모아요.</p><button class="gold" onclick="location.hash='shop'">템플릿 보러 가기</button></div></div>
+<div class="slide"><img src="img/hero3.svg" alt="색칠된 시간표"><div class="cap"><h1>한 학기 시간표를 깔끔하게</h1><p>월요일부터 금요일까지 10교시를 한눈에.</p><button class="gold" onclick="location.hash='shop'">템플릿 보러 가기</button></div></div>
+<div class="slide"><img src="img/hero4.svg" alt="포인트 코인"><div class="cap"><h1>가입하면 3,000P 바로 지급</h1><p>등급이 오를수록 적립률이 올라가요.</p><button class="gold" onclick="auth('up')">무료 회원가입</button></div></div>
+<div id="dots"></div>
+</div>
+
+<section id="benefit"><h2 class="t">등급별 포인트 적립</h2><p class="sub">누적 결제액에 따라 등급이 자동으로 올라가고, 결제할 때마다 적립률만큼 포인트가 쌓여요. 포인트는 1P당 1원으로 쓸 수 있어요.</p><div class="tiers" id="tiers"></div></section>
+
+<section id="shop"><h2 class="t">필기 템플릿</h2><p class="sub">모든 템플릿은 PDF 파일이에요. 결제하면 바로 다운로드하고, 굿노트나 노타빌리티 같은 필기 앱에서 열어 쓰면 돼요.</p>
+<div class="tabs"><button class="on" onclick="flt='all';render(this)">전체</button><button onclick="flt='pl';render(this)">플래너</button><button onclick="flt='nt';render(this)">노트</button></div>
+<div class="grid" id="grid"></div></section>
+
+<section id="lib"><h2 class="t">내 보관함</h2><p class="sub">구매한 템플릿은 언제든 다시 내려받을 수 있어요.</p><div class="grid" id="libList"></div></section>
+
+<footer>이 사이트는 데모예요. 실제 결제는 이루어지지 않고, 가격은 예시예요.<br>굿노트와 노타빌리티는 각 소유자의 상표이며, 이 사이트와는 관련이 없어요.</footer>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div><div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const L=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const P=[
+{id:1,n:'주간 스터디 플래너',k:'pl',p:4900,d:'요일별 할 일과 주간 목표를 한 장에',f:'weekly-planner.pdf'},
+{id:2,n:'코딩 공부 노트',k:'nt',p:5900,d:'개념, 코드, 메모를 한 페이지에 정리',f:'coding-note.pdf'},
+{id:3,n:'대학생 시간표',k:'pl',p:2900,d:'월~금 10교시 시간표',f:'timetable.pdf'},
+{id:4,n:'시험 D-day 플래너',k:'pl',p:3900,d:'과목별 시험 일정과 진도 체크',f:'exam-dday.pdf'},
+{id:5,n:'코넬 요약 노트',k:'nt',p:3900,d:'강의 내용을 키워드와 요약으로 정리',f:'cornell-note.pdf'},
+{id:6,n:'습관 트래커',k:'pl',p:2900,d:'한 달 습관을 체크하는 표',f:'habit-tracker.pdf'}];
+const KN={pl:'플래너',nt:'노트'};
+const G=[{n:'일반',m:0,r:1},{n:'실버',m:10000,r:3},{n:'골드',m:30000,r:5},{n:'플래티넘',m:60000,r:7}];
+let users=L('users',{}),me=L('me',null),flt='all',use=0,cur=0;
+const U=()=>users[me],gr=u=>G.filter(g=>u.spent>=g.m).pop(),pd=id=>P.find(x=>x.id==id),won=n=>n.toLocaleString('ko-KR')+'원';
+const save=()=>{S('users',users);S('me',me)};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)}
+function modal(h){$('#mbox').innerHTML='<button class=x aria-label=닫기 onclick=closeM()>✕</button>'+h;$('#modal').classList.add('on')}
+function closeM(){$('#modal').classList.remove('on')}
+$('#modal').onclick=e=>{if(e.target.id=='modal')closeM()};
+
+/* 히어로 슬라이드 */
+let si=0;const sl=[...document.querySelectorAll('.slide')],dt=$('#dots');
+dt.innerHTML=sl.map((_,i)=>`<i onclick="go(${i})"></i>`).join('');
+function go(i){si=(i+sl.length)%sl.length;sl.forEach((s,j)=>s.classList.toggle('on',j==si));[...dt.children].forEach((d,j)=>d.classList.toggle('on',j==si))}
+go(0);setInterval(()=>go(si+1),4500);
+
+/* 화면 */
+function head(){const u=me&&U();
+$('#acct').innerHTML=u?`<span class=chip>${gr(u).n}</span><a href="#" onclick="myPage();return false">${u.name}님 ${u.points.toLocaleString()}P</a><button class=ghost onclick="logout()">로그아웃</button>`:`<button class=ghost onclick="auth('in')">로그인</button><button class=gold onclick="auth('up')">회원가입</button>`}
+function render(el){if(el){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
+$('#grid').innerHTML=P.filter(c=>flt=='all'||c.k==flt).map(c=>`<div class=card><img src="img/p${c.id}.svg" alt="${c.n}"><div class=info><small>${KN[c.k]}</small><h3>${c.n}</h3><small>${c.d}</small><div class=pr>${won(c.p)}</div><button class="btn" onclick="buy(${c.id})">구매하기</button></div></div>`).join('')}
+function renderLib(){const u=me&&U(),el=$('#libList');
+if(!u){el.innerHTML='<p>로그인하면 구매한 템플릿이 여기에 나와요.</p>';return}
+el.innerHTML=u.lib.length?u.lib.map(id=>{const c=pd(id);return `<div class=card><img src="img/p${id}.svg" alt="${c.n}"><div class=info><h3>${c.n}</h3><a class="gold dl" href="files/${c.f}" download>다운로드</a></div></div>`}).join(''):'<p>아직 구매한 템플릿이 없어요. 마음에 드는 템플릿을 구매해 보세요.</p>'}
+
+/* 회원 */
+function auth(m){const i=m=='in';modal(`<h2>${i?'로그인':'회원가입'}</h2>${i?'':'<input id=n placeholder=이름>'}<input id=e type=email placeholder=이메일><input id=p type=password placeholder="비밀번호 (4자 이상)"><button class="btn full" onclick="${i?'login()':'signup()'}">${i?'로그인':'가입하고 3,000P 받기'}</button><p class=sm>${i?'아직 회원이 아니라면 <a href=# onclick="auth(\'up\');return false">회원가입</a>':'이미 회원이라면 <a href=# onclick="auth(\'in\');return false">로그인</a>'}</p>`)}
+const enc=p=>btoa(encodeURIComponent(p));
+function signup(){const n=$('#n').value.trim(),e=$('#e').value.trim().toLowerCase(),p=$('#p').value;
+if(!n||!e.includes('@')||p.length<4)return toast('이름, 이메일, 4자 이상의 비밀번호를 입력해 주세요');
+if(users[e])return toast('이미 가입된 이메일이에요');
+users[e]={name:n,pw:enc(p),points:3000,spent:0,lib:[],orders:[]};me=e;save();head();renderLib();closeM();toast('가입 완료! 웰컴 포인트 3,000P가 지급됐어요')}
+function login(){const e=$('#e').value.trim().toLowerCase(),u=users[e];
+if(!u||u.pw!=enc($('#p').value))return toast('이메일 또는 비밀번호가 맞지 않아요');
+me=e;save();head();renderLib();closeM();toast(u.name+'님, 어서 오세요')}
+function logout(){me=null;use=0;save();head();renderLib();toast('로그아웃했어요')}
+function myPage(){const u=U(),g=gr(u),nx=G.find(x=>x.m>u.spent);
+modal(`<h2>${u.name}님</h2><div class=row><span>등급</span><b>${g.n} (적립 ${g.r}%)</b></div><div class=row><span>보유 포인트</span><b>${u.points.toLocaleString()}P</b></div><div class=row><span>누적 결제액</span><b>${won(u.spent)}</b></div>${nx?`<p class=sm>${nx.n} 등급까지 ${won(nx.m-u.spent)} 남았어요.</p>`:'<p class=sm>최고 등급이에요.</p>'}<h3 style="margin-top:14px">구매 내역</h3>${u.orders.length?u.orders.map(o=>`<div class=row><span>${o.d} ${o.n}</span><b>${won(o.amt)}</b></div>`).join(''):'<p class=sm>아직 구매 내역이 없어요.</p>'}`)}
+
+/* 결제 */
+function buy(id,re){const u=me&&U();
+if(!u){toast('구매하려면 로그인해 주세요');return auth('in')}
+if(u.lib.includes(id))return toast('이미 구매했어요. 내 보관함에서 받아 보세요');
+if(!re)use=0;const c=pd(id),mx=Math.min(u.points,c.p);use=Math.min(use,mx);const fin=c.p-use,r=gr(u).r;cur=id;
+modal(`<h2>결제</h2><div class=row><span>${c.n}</span><b>${won(c.p)}</b></div>
+<div class=row><span>포인트 사용 (보유 ${u.points.toLocaleString()}P)</span><input type=number min=0 max=${mx} value=${use} style="width:120px" onchange="use=Math.min(Math.max(+this.value||0,0),${mx});buy(${id},1)"></div>
+<div class=row><span><b>결제 금액</b></span><b>${won(fin)}</b></div><p class=sm>적립 예정 ${Math.floor(fin*r/100).toLocaleString()}P (적립률 ${r}%)</p>
+<label><input type=radio name=m checked> 신용·체크카드</label><label><input type=radio name=m> 계좌이체</label><label><input type=radio name=m> 간편결제</label>
+<button class="btn full" onclick="done()">${won(fin)} 결제하기</button><p class=sm>데모 사이트라 실제로 결제되지 않아요.</p>`)}
+function done(){const u=U(),g=gr(u),c=pd(cur),fin=c.p-use,earn=Math.floor(fin*g.r/100),old=g.n;
+u.points+=earn-use;u.spent+=fin;u.lib.push(c.id);
+u.orders.unshift({d:new Date().toLocaleDateString('ko-KR'),n:c.n,amt:fin});use=0;save();head();renderLib();
+modal(`<h2>결제가 완료됐어요</h2><p>${c.n} ${won(fin)} 결제, ${earn.toLocaleString()}P 적립</p>${gr(u).n!=old?`<p>등급이 <b>${gr(u).n}</b>로 올랐어요.</p>`:''}<a class="btn dl" href="files/${c.f}" download>지금 바로 다운로드</a><p class=sm>내 보관함에서 언제든 다시 받을 수 있어요.</p>`)}
+
+$('#tiers').innerHTML=G.map(g=>`<div class=tier><small>${g.m?'누적 결제 '+won(g.m)+' 이상':'가입하면 바로'}</small><h3>${g.n}</h3><b>${g.r}%</b><p>결제 금액 적립</p></div>`).join('');
+render();head();renderLib();
+</script></body></html>
